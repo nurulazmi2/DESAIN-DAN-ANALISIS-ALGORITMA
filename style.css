@@ -1,0 +1,310 @@
+ /* =============================================
+   Mangkasarata' - Kamus Bahasa Makassar-Indonesia
+   Simple & Clean CSS Styling
+   ============================================= */
+
+ * {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+ }
+
+ body {
+     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+     background: url('background.jpg') no-repeat center center fixed;
+     background-size: cover;
+     min-height: 100vh;
+     color: #333;
+ }
+
+ .container {
+     max-width: 900px;
+     margin: 0 auto;
+     padding: 20px;
+ }
+
+ /* Header */
+ .header {
+     text-align: center;
+     padding: 40px 20px;
+     color: white;
+ }
+
+ .header h1 {
+     font-size: 3rem;
+     font-weight: 700;
+     color: #4a3520;
+     text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.3);
+     margin-bottom: 10px;
+     letter-spacing: 2px;
+ }
+
+ .header .subtitle {
+     font-size: 1.2rem;
+     color: #5a4530;
+     font-weight: 400;
+ }
+
+ /* Search Box */
+ .search-box {
+     background: white;
+     padding: 25px;
+     border-radius: 15px;
+     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+     margin-bottom: 30px;
+ }
+
+ .search-box form {
+     display: flex;
+     flex-direction: column;
+     gap: 20px;
+ }
+
+ .input-group {
+     display: flex;
+     gap: 10px;
+ }
+
+ .search-options {
+     display: flex;
+     justify-content: center;
+     gap: 25px;
+     /* Jarak antar pilihan */
+     flex-wrap: wrap;
+ }
+
+ /* Custom Radio Buttons */
+ .radio-container {
+     display: block;
+     position: relative;
+     padding-left: 30px;
+     margin-bottom: 12px;
+     cursor: pointer;
+     font-size: 0.95rem;
+     font-weight: 500;
+     color: #4a3520;
+     -webkit-user-select: none;
+     -moz-user-select: none;
+     -ms-user-select: none;
+     user-select: none;
+ }
+
+ /* Hide the browser's default radio button */
+ .radio-container input {
+     position: absolute;
+     opacity: 0;
+     cursor: pointer;
+ }
+
+ /* Create a custom radio button */
+ .checkmark {
+     position: absolute;
+     top: 0;
+     left: 0;
+     height: 20px;
+     width: 20px;
+     background-color: #eee;
+     border-radius: 50%;
+     border: 2px solid #d4c5a9;
+     transition: all 0.2s ease;
+ }
+
+ /* On mouse-over, add a grey background color */
+ .radio-container:hover input~.checkmark {
+     background-color: #e0d0b0;
+ }
+
+ /* When the radio button is checked, add a brown background */
+ .radio-container input:checked~.checkmark {
+     background-color: #8b6914;
+     border-color: #8b6914;
+ }
+
+ /* Create the indicator (the dot/circle - hidden when not checked) */
+ .checkmark:after {
+     content: "";
+     position: absolute;
+     display: none;
+ }
+
+ /* Show the indicator when checked */
+ .radio-container input:checked~.checkmark:after {
+     display: block;
+ }
+
+ /* Style the indicator */
+ .radio-container .checkmark:after {
+     top: 6px;
+     left: 6px;
+     width: 8px;
+     height: 8px;
+     border-radius: 50%;
+     background: white;
+ }
+
+ .search-box input[type="text"] {
+     flex: 1;
+     padding: 15px 20px;
+     font-size: 1rem;
+     border: 2px solid #e0e0e0;
+     border-radius: 10px;
+     outline: none;
+     transition: border-color 0.3s ease;
+ }
+
+ .search-box input[type="text"]:focus {
+     border-color: #8b6914;
+ }
+
+ .search-box button {
+     padding: 15px 30px;
+     font-size: 1rem;
+     font-weight: 600;
+     color: white;
+     background: linear-gradient(135deg, #8b6914, #5a4510);
+     border: none;
+     border-radius: 10px;
+     cursor: pointer;
+     transition: transform 0.2s ease, box-shadow 0.2s ease;
+ }
+
+ .search-box button:hover {
+     transform: translateY(-2px);
+     box-shadow: 0 5px 20px rgba(139, 105, 20, 0.4);
+ }
+
+ /* Results */
+ .results {
+     background: white;
+     padding: 25px;
+     border-radius: 15px;
+     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+     margin-bottom: 30px;
+ }
+
+ .result-info {
+     padding-bottom: 15px;
+     margin-bottom: 20px;
+     border-bottom: 2px solid #f0f0f0;
+ }
+
+ .result-info p {
+     color: #666;
+     font-size: 0.95rem;
+ }
+
+ .result-info .algorithm-info {
+     font-size: 0.85rem;
+     color: #8b6914;
+     font-style: italic;
+     margin-top: 5px;
+ }
+
+ /* Table */
+ .kamus-table {
+     width: 100%;
+     border-collapse: collapse;
+     font-size: 0.95rem;
+ }
+
+ .kamus-table thead {
+     background: linear-gradient(135deg, #8b6914, #5a4510);
+     color: white;
+ }
+
+ .kamus-table th {
+     padding: 15px;
+     text-align: left;
+     font-weight: 600;
+ }
+
+ .kamus-table th:first-child {
+     border-radius: 10px 0 0 0;
+     width: 60px;
+     text-align: center;
+ }
+
+ .kamus-table th:last-child {
+     border-radius: 0 10px 0 0;
+ }
+
+ .kamus-table td {
+     padding: 12px 15px;
+     border-bottom: 1px solid #f0f0f0;
+ }
+
+ .kamus-table td:first-child {
+     text-align: center;
+     color: #999;
+     font-weight: 500;
+ }
+
+ .kamus-table tbody tr:hover {
+     background-color: #faf6ed;
+ }
+
+ .kamus-table tbody tr:last-child td:first-child {
+     border-radius: 0 0 0 10px;
+ }
+
+ .kamus-table tbody tr:last-child td:last-child {
+     border-radius: 0 0 10px 0;
+ }
+
+ /* Highlight */
+ mark {
+     background: linear-gradient(135deg, #ffd700, #ffed4a);
+     padding: 2px 5px;
+     border-radius: 3px;
+     font-weight: 600;
+ }
+
+ /* No Result */
+ .no-result {
+     text-align: center;
+     padding: 40px 20px;
+     color: #999;
+ }
+
+ .no-result p:first-child {
+     font-size: 1.1rem;
+     margin-bottom: 10px;
+ }
+
+ /* Footer */
+ .footer {
+     text-align: center;
+     padding: 20px;
+     color: #4a3520;
+     font-size: 0.9rem;
+ }
+
+ .footer-note {
+     font-size: 0.8rem;
+     opacity: 0.7;
+     margin-top: 5px;
+ }
+
+ /* Responsive */
+ @media (max-width: 600px) {
+     .header h1 {
+         font-size: 2rem;
+     }
+
+     .search-box form {
+         flex-direction: column;
+     }
+
+     .search-box button {
+         width: 100%;
+     }
+
+     .kamus-table {
+         font-size: 0.85rem;
+     }
+
+     .kamus-table th,
+     .kamus-table td {
+         padding: 10px;
+     }
+ }
